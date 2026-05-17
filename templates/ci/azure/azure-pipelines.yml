@@ -1,0 +1,36 @@
+trigger:
+  branches:
+    include:
+      - main
+      - demo/inclusive-testing
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  WORKDIR: demo/inclusive-testing
+
+steps:
+  - checkout: self
+
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: '3.12'
+
+  - script: |
+      python -m pip install --upgrade pip
+      pip install -r $(WORKDIR)/requirements.txt
+    displayName: 'Install dependencies'
+
+  - script: |
+      cd $(WORKDIR)
+      pytest -m accessibility --maxfail=1 --disable-warnings --html=reports/accessibility.html --self-contained-html
+    displayName: 'Run accessibility tests'
+    env:
+      PYTEST_ADDOPTS: '--maxfail=1 --disable-warnings'
+
+  - task: PublishBuildArtifacts@1
+    inputs:
+      pathToPublish: $(WORKDIR)/reports/accessibility.html
+      artifactName: accessibility-report
+    condition: succeededOrFailed()

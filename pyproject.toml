@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "a11ycloud-flow"
+version = "0.1.0"
+description = "Accessibility guardrails for Selenium. CI-native checks built into your test flow."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "RubyJane", email = "" }
+]
+keywords = ["accessibility", "selenium", "wcag", "a11y", "testing", "ci"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Topic :: Software Development :: Testing",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+  "selenium>=4.15.0",
+  "webdriver-manager>=4.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "pytest-html>=4.0",
+  "ruff",
+  "black",
+  "pre-commit",
+  "pip-audit",
+]
+
+[project.scripts]
+a11ycloud-flow = "a11ycloud_flow.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 120
+
+[tool.ruff]
+line-length = 120
+select = ["E", "F", "W"]

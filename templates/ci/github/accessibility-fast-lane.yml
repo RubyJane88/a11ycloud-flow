@@ -1,0 +1,33 @@
+name: Accessibility Fast-lane (PR)
+
+on:
+  pull_request:
+    paths:
+      - 'demo/inclusive-testing/**'
+      - '.github/workflows/**'
+
+jobs:
+  accessibility:
+    runs-on: ubuntu-latest
+    name: Run fast accessibility checks
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r demo/inclusive-testing/requirements.txt
+      - name: Run fast accessibility helpers
+        env:
+          A11Y_TARGET_URL: ${{ secrets.A11Y_TARGET_URL }}
+        run: |
+          URL=${A11Y_TARGET_URL:-https://example.com}
+          python demo/inclusive-testing/run_accessibility_helpers.py "$URL" --outdir demo/inclusive-testing/reports
+      - name: Upload reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: accessibility-reports-fast
+          path: demo/inclusive-testing/reports/**

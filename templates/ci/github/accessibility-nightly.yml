@@ -1,0 +1,31 @@
+name: Accessibility Nightly Full Sweep
+
+on:
+  schedule:
+    - cron: '0 2 * * *' # daily at 02:00 UTC
+
+jobs:
+  accessibility-nightly:
+    runs-on: ubuntu-latest
+    name: Run full accessibility sweep
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r demo/inclusive-testing/requirements.txt
+      - name: Run full accessibility helpers
+        env:
+          A11Y_TARGET_URL: ${{ secrets.A11Y_TARGET_URL }}
+        run: |
+          URL=${A11Y_TARGET_URL:-https://example.com}
+          python demo/inclusive-testing/run_accessibility_helpers.py "$URL" --full --screenshot-on-fail --outdir demo/inclusive-testing/reports
+      - name: Upload reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: accessibility-reports-nightly
+          path: demo/inclusive-testing/reports/**

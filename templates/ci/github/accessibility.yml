@@ -1,0 +1,49 @@
+name: accessibility-checks
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - demo/inclusive-testing
+
+jobs:
+  accessibility:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+        working-directory: demo/inclusive-testing
+
+      - name: Start Local Test Server
+        working-directory: demo/inclusive-testing/site
+        run: |
+          python -m http.server 8000 &
+          echo "Waiting for server to start..."
+          sleep 5
+
+      - name: Run Inclusive Tests (Fast Lane)
+        env:
+          # Enable headless mode via environment variable
+          HEADLESS: 'true'
+          PYTEST_ADDOPTS: '--maxfail=1 --disable-warnings'
+        run: |
+          pytest -k "test_demo_success_mode" src/tests/test_login_accessible.py --html=reports/accessibility.html --self-contained-html
+        working-directory: demo/inclusive-testing
+
+      - name: Upload Accessibility Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: accessibility-report
+          path: demo/inclusive-testing/reports/accessibility.html
