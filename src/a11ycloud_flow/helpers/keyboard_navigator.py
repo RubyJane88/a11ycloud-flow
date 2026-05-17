@@ -12,8 +12,7 @@ from selenium.webdriver.remote.webdriver import WebDriver
 
 
 def _active_element_info(driver: WebDriver) -> Dict:
-    return driver.execute_script(
-        """
+    return driver.execute_script("""
         const el = document.activeElement;
         if (!el) return { tag: null };
         const role = el.getAttribute('role');
@@ -25,8 +24,7 @@ def _active_element_info(driver: WebDriver) -> Dict:
             name,
             html: el.outerHTML.substring(0, 120)
         };
-        """
-    )
+        """)
 
 
 def verify_keyboard_navigation(driver: WebDriver, start_selector: Optional[str] = None, tab_limit: int = 30) -> Dict:
@@ -54,11 +52,13 @@ def verify_keyboard_navigation(driver: WebDriver, start_selector: Optional[str] 
         actions.send_keys(Keys.TAB).perform()
         info = _active_element_info(driver)
         if not info.get("tag"):
-            issues.append({
-                "issue": "No active element after Tab",
-                "wcag": "2.1.1",
-                "impact": "serious",
-            })
+            issues.append(
+                {
+                    "issue": "No active element after Tab",
+                    "wcag": "2.1.1",
+                    "impact": "serious",
+                }
+            )
             break
 
         key = f"{info.get('tag')}#{info.get('id')}|{info.get('role')}|{info.get('name')}"
@@ -109,11 +109,13 @@ def check_focus_trap(driver: WebDriver, container_selector: str, tab_limit: int 
 
     issues: List[Dict] = []
     if trapped:
-        issues.append({
-            "issue": "Focus trap detected (Tab never escaped container)",
-            "wcag": "2.1.2",
-            "impact": "critical",
-        })
+        issues.append(
+            {
+                "issue": "Focus trap detected (Tab never escaped container)",
+                "wcag": "2.1.2",
+                "impact": "critical",
+            }
+        )
 
     return {"trapped": trapped, "path": path, "issues": issues}
 

@@ -4,7 +4,7 @@ Focus Visibility Helper - WCAG 2.4.7
 Checks that focusable elements show a visible focus indicator.
 """
 
-from typing import Dict, List, Optional
+from typing import Dict, Optional
 from selenium.webdriver.remote.webdriver import WebDriver
 
 
@@ -70,14 +70,9 @@ def assert_focus_visible(driver: WebDriver, selector: Optional[str] = None):
     """
     results = check_focus_visible(driver, selector)
 
-    if results.get('error'):
+    if results.get("error"):
         raise ValueError(f"Selector error: {results['error']}")
 
-    if results['failed']:
-        sample = "\n".join([
-            f"  - <{el['tag']}> {el['text']} (wcag 2.4.7)"
-            for el in results['failed'][:5]
-        ])
-        raise AssertionError(
-            f"Found {len(results['failed'])} elements without visible focus indicators:\n{sample}"
-        )
+    if results["failed"]:
+        sample = "\n".join([f"  - <{el['tag']}> {el['text']} (wcag 2.4.7)" for el in results["failed"][:5]])
+        raise AssertionError(f"Found {len(results['failed'])} elements without visible focus indicators:\n{sample}")

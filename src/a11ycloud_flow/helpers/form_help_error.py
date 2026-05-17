@@ -27,9 +27,7 @@ WCAG_CRITERIA = ["3.3.1", "3.3.2", "3.3.3"]
 WCAG_LEVEL = "AA"
 
 
-def check_form_help_error(
-    driver: WebDriver, form_selector: Optional[str] = "form"
-) -> List[Dict]:
+def check_form_help_error(driver: WebDriver, form_selector: Optional[str] = "form") -> List[Dict]:
     """
     Checks that each input/select/textarea in the form has associated help/error
     messages and that these are programmatically associated (aria-describedby,
@@ -99,7 +97,5 @@ def assert_form_help_error(driver: WebDriver, form_selector: Optional[str] = "fo
     """
     findings = check_form_help_error(driver, form_selector)
     if findings:
-        details = "\n".join(
-            [f"Field: {i['element']}\n  Issue: {i['issue']}" for i in findings]
-        )
+        details = "\n".join([f"Field: {i['element']}\n  Issue: {i['issue']}" for i in findings])
         raise AssertionError(f"Form help/error association issues found:\n{details}")

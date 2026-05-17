@@ -17,9 +17,7 @@ def _contrast_ratio(rgb1, rgb2):
     return None
 
 
-def check_state_sensitive_contrast(
-    driver: WebDriver, selector: Optional[str] = None
-) -> Dict:
+def check_state_sensitive_contrast(driver: WebDriver, selector: Optional[str] = None) -> Dict:
     """
     Focus each interactive element and compute contrast for the focused state.
     Returns a dict with 'passed', 'failed', and 'issues'.
@@ -67,15 +65,10 @@ def check_state_sensitive_contrast(
     return driver.execute_script(script)
 
 
-def assert_state_sensitive_contrast(
-    driver: WebDriver, selector: Optional[str] = None
-) -> None:
+def assert_state_sensitive_contrast(driver: WebDriver, selector: Optional[str] = None) -> None:
     results = check_state_sensitive_contrast(driver, selector)
     if results.get("failed"):
         sample = "\n".join(
-            [
-                f" - <{f.get('tag')}> id={f.get('id')} ratio={f.get('ratio')}"
-                for f in results.get("failed", [])[:10]
-            ]
+            [f" - <{f.get('tag')}> id={f.get('id')} ratio={f.get('ratio')}" for f in results.get("failed", [])[:10]]
         )
         raise AssertionError(f"State-sensitive contrast failures:\n{sample}")

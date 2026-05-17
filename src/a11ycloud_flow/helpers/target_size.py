@@ -6,7 +6,7 @@ Flags elements that are too small for comfortable interaction.
 """
 
 from selenium.webdriver.remote.webdriver import WebDriver
-from typing import Dict, List, Optional
+from typing import Dict, Optional
 
 
 def check_target_size(driver: WebDriver, selector: Optional[str] = None) -> Dict:
@@ -59,13 +59,10 @@ def assert_target_size(driver: WebDriver, selector: Optional[str] = None):
     Raises AssertionError if any failures are found.
     """
     results = check_target_size(driver, selector)
-    if results.get('error'):
+    if results.get("error"):
         raise ValueError(f"Selector error: {results['error']}")
-    if results['failed']:
-        sample = "\n".join([
-            f"  - <{el['tag']}> {el['text']} (size: {el['width']}x{el['height']})"
-            for el in results['failed'][:5]
-        ])
-        raise AssertionError(
-            f"Found {len(results['failed'])} elements with target size below 44x44px:\n{sample}"
+    if results["failed"]:
+        sample = "\n".join(
+            [f"  - <{el['tag']}> {el['text']} (size: {el['width']}x{el['height']})" for el in results["failed"][:5]]
         )
+        raise AssertionError(f"Found {len(results['failed'])} elements with target size below 44x44px:\n{sample}")

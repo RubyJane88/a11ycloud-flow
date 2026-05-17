@@ -1,21 +1,14 @@
-from .carousel_controls import assert_carousel_controls, check_carousel_controls
-from .reduced_motion import assert_reduced_motion, check_reduced_motion
-
 """
 Accessibility Helpers for Selenium WebDriver.
 
-This module provides reusable accessibility testing functions
-that integrate directly with Selenium tests.
+Reusable accessibility testing functions that integrate directly with Selenium tests.
 
 Usage:
-    from helpers import (
+    from a11ycloud_flow.helpers import (
         check_accessible_names,
         verify_keyboard_navigation,
-        check_focus_visible
+        check_focus_visible,
     )
-
-For SeleniumConf live demo, use:
-    from helpers.demo_essentials import *
 """
 
 from .accessible_names import (

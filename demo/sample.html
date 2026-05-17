@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>a11ycloud-flow Demo Page</title>
+  <style>
+    body { font-family: sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+    h1 { font-size: 2rem; }
+    .btn { padding: 14px 28px; font-size: 1rem; min-height: 44px; min-width: 44px; cursor: pointer; }
+    .btn-tiny { width: 20px; height: 20px; font-size: 0.6rem; cursor: pointer; padding: 0; }
+    .form-group { margin: 1rem 0; }
+    label { display: block; margin-bottom: 4px; }
+    input { padding: 8px; font-size: 1rem; }
+    section { margin-top: 2rem; border-top: 1px solid #ddd; padding-top: 1rem; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; }
+    .pass { background: #d4edda; color: #155724; }
+    .fail { background: #f8d7da; color: #721c24; }
+  </style>
+</head>
+<body>
+
+  <!-- PASS: h1 present -->
+  <h1>Demo Page — Intentional A11y Issues</h1>
+  <p>This page contains a mix of passing and failing accessibility patterns so you can see <code>a11ycloud-flow scan</code> in action.</p>
+
+  <!-- FAIL: jumps from h1 → h3, skipping h2 -->
+  <h3>Section One <span class="badge fail">heading skip: h1→h3</span></h3>
+
+  <section>
+    <!-- PASS: h2 in sequence after h3 would be a pass only if we had h2 first -->
+    <h2>Buttons <span class="badge">heading structure</span></h2>
+
+    <!-- PASS: button with visible text label -->
+    <button class="btn">Submit Form <span class="badge pass">passes: has name</span></button>
+
+    <!-- FAIL: button with no accessible name (empty, no aria-label) -->
+    <button class="btn" style="margin-left: 1rem; min-width: 44px;"></button>
+    <span class="badge fail">fails: no name</span>
+
+    <!-- PASS: button with aria-label -->
+    <button class="btn" aria-label="Open navigation menu" style="margin-left: 1rem;">&#9776; <span class="badge pass">passes: aria-label</span></button>
+
+    <!-- FAIL: tiny button — below 44×44 px -->
+    <button class="btn-tiny" aria-label="Close dialog" title="close" style="margin-left: 1rem;">×</button>
+    <span class="badge fail" style="vertical-align: middle;">fails: 20×20px target</span>
+  </section>
+
+  <section>
+    <h2>Links</h2>
+
+    <!-- PASS: link with visible text -->
+    <a href="#top">Back to top <span class="badge pass">passes: has name</span></a>
+    <br><br>
+
+    <!-- FAIL: link with no accessible name -->
+    <a href="#nowhere"></a>
+    <span class="badge fail">fails: empty link</span>
+  </section>
+
+  <section>
+    <h2>Form Inputs</h2>
+
+    <!-- PASS: input with associated label -->
+    <div class="form-group">
+      <label for="email">Email address <span class="badge pass">passes: has label</span></label>
+      <input id="email" type="email" placeholder="you@example.com">
+    </div>
+
+    <!-- FAIL: input with no label (placeholder only) -->
+    <div class="form-group">
+      <input type="text" placeholder="Your name (no label)" style="border: 2px solid #c00;">
+      <span class="badge fail">fails: no label</span>
+    </div>
+  </section>
+
+</body>
+</html>

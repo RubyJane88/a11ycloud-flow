@@ -106,10 +106,7 @@ def assert_reduced_motion(driver: WebDriver, selector: Optional[str] = None):
     results = check_reduced_motion(driver, selector)
     if results.get("error"):
         raise ValueError(f"Selector error: {results['error']}")
-    if results["failed"] or any(
-        "issue" in i and "No accessible alternative" in i["issue"]
-        for i in results["issues"]
-    ):
+    if results["failed"] or any("issue" in i and "No accessible alternative" in i["issue"] for i in results["issues"]):
         sample = "\n".join(
             [
                 f"  - <{el.get('tag', '')}> id={el.get('id', '')} class={el.get('class', '')} "
@@ -119,13 +116,7 @@ def assert_reduced_motion(driver: WebDriver, selector: Optional[str] = None):
             ]
         )
         alt_issue = next(
-            (
-                i["issue"]
-                for i in results["issues"]
-                if "No accessible alternative" in i["issue"]
-            ),
+            (i["issue"] for i in results["issues"] if "No accessible alternative" in i["issue"]),
             None,
         )
-        raise AssertionError(
-            f"Reduced motion issues detected.\n{sample}\n{alt_issue or ''}"
-        )
+        raise AssertionError(f"Reduced motion issues detected.\n{sample}\n{alt_issue or ''}")

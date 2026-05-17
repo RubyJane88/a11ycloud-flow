@@ -5,8 +5,9 @@ Heading Structure Helper - WCAG 2.4.6
 Checks that headings do not skip levels (e.g., h2 -> h4).
 """
 
-from typing import Dict, List, Optional
+from typing import Dict, Optional
 from selenium.webdriver.remote.webdriver import WebDriver
+
 
 def check_heading_structure(driver: WebDriver, selector: Optional[str] = None) -> Dict:
     """
@@ -45,15 +46,13 @@ def check_heading_structure(driver: WebDriver, selector: Optional[str] = None) -
     """
     return driver.execute_script(script, selector)
 
+
 def assert_heading_structure(driver: WebDriver, selector: Optional[str] = None):
     results = check_heading_structure(driver, selector)
     if results.get("error"):
         raise ValueError(f"Selector error: {results['error']}")
     if results["failed"]:
-        sample = "\n".join([
-            f"  - {h['tag']} \"{h['text']}\" (jump to level {h['level']})"
-            for h in results["failed"][:5]
-        ])
-        raise AssertionError(
-            f"Found {len(results['failed'])} heading nesting issues:\n{sample}"
+        sample = "\n".join(
+            [f"  - {h['tag']} \"{h['text']}\" (jump to level {h['level']})" for h in results["failed"][:5]]
         )
+        raise AssertionError(f"Found {len(results['failed'])} heading nesting issues:\n{sample}")

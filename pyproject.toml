@@ -46,7 +46,23 @@ where = ["src"]
 
 [tool.black]
 line-length = 120
+target-version = ["py310", "py311", "py312"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "accessibility: marks tests that check WCAG/a11y rules",
+    "nondestructive: marks tests that do not modify page state",
+    "smoke: marks tests for quick health-check runs",
+]
 
 [tool.ruff]
 line-length = 120
+exclude = ["legacy_reference"]
+
+[tool.ruff.lint]
 select = ["E", "F", "W"]
+
+[tool.ruff.lint.per-file-ignores]
+# Helpers embed JavaScript in Python strings — long lines and whitespace are intentional
+"src/a11ycloud_flow/helpers/*.py" = ["E501", "W291", "W293"]

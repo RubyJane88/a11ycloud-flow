@@ -24,6 +24,7 @@ assert_carousel_controls(driver)
 from selenium.webdriver.remote.webdriver import WebDriver
 from typing import Dict, Optional
 
+
 def check_carousel_controls(driver: WebDriver, selector: Optional[str] = None) -> Dict:
     """
     Checks for auto-rotating carousels/sliders and verifies pause/stop/hide controls.
@@ -83,12 +84,15 @@ def assert_carousel_controls(driver: WebDriver, selector: Optional[str] = None):
     Raises AssertionError if any failures are found.
     """
     results = check_carousel_controls(driver, selector)
-    if results.get('error'):
+    if results.get("error"):
         raise ValueError(f"Selector error: {results['error']}")
-    if results['failed']:
-        sample = "\n".join([
-            f"  - <{el['tag']}> id={el['id']} class={el['class']} aria-label={el['ariaLabel']}" for el in results['failed'][:5]
-        ])
+    if results["failed"]:
+        sample = "\n".join(
+            [
+                f"  - <{el['tag']}> id={el['id']} class={el['class']} aria-label={el['ariaLabel']}"
+                for el in results["failed"][:5]
+            ]
+        )
         raise AssertionError(
             f"Found {len(results['failed'])} auto-rotating carousels/sliders without accessible controls:\n{sample}"
         )

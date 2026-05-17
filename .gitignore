@@ -23,7 +23,7 @@ ENV/
 coverage.xml
 htmlcov/
 reports/
-*.html
+*.report.html
 
 # Linting / formatting
 .ruff_cache/
@@ -45,3 +45,13 @@ reports/
 .env.*
 *.pem
 *.key
+
+# Private — internal docs and client audit data, never pushed
+HANDOFF.md
+EXTRACTION_CHECKLIST.md
+PROJECT_BRIEF.md
+legacy_reference/
+audits/
+
+# Demo/conference tests — not part of the public package
+tests/legacy_demo/

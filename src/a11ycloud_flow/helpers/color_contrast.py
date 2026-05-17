@@ -137,10 +137,10 @@ def assert_color_contrast(driver: WebDriver, selector: Optional[str] = None):
         raise ValueError(f"Selector error: {results['error']}")
 
     if results["failed"]:
-        sample = "\n".join([
-            f"  - {el['tag']} \"{el['text']}\" ratio {el['ratio']} (< {el['threshold']})"
-            for el in results["failed"][:5]
-        ])
-        raise AssertionError(
-            f"Found {len(results['failed'])} elements with low color contrast:\n{sample}"
+        sample = "\n".join(
+            [
+                f"  - {el['tag']} \"{el['text']}\" ratio {el['ratio']} (< {el['threshold']})"
+                for el in results["failed"][:5]
+            ]
         )
+        raise AssertionError(f"Found {len(results['failed'])} elements with low color contrast:\n{sample}")

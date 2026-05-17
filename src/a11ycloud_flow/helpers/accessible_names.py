@@ -16,13 +16,13 @@ def check_accessible_names(
 ) -> Dict:
     """
     Verify all interactive elements have accessible names.
-    
+
     WCAG 2.1/2.2 4.1.2: Name, Role, Value
-    
+
     Args:
         driver: Selenium WebDriver instance
         selector: Optional CSS selector to scope the check
-        
+
     Returns:
         Dict with 'passed', 'failed', and 'issues' lists
     """
@@ -118,21 +118,15 @@ def assert_all_interactive_elements_named(
 ):
     """
     Assertion that fails if any elements lack accessible names.
-    
+
     Raises:
         AssertionError: If elements without names are found
     """
     results = check_accessible_names(driver, selector, excludes=excludes)
-    
-    if results.get('error'):
+
+    if results.get("error"):
         raise ValueError(f"Selector error: {results['error']}")
-    
-    if results['failed']:
-        failed_list = "\n".join([
-            f"  - <{el['tag']}> {el['outerHTML'][:60]}..."
-            for el in results['failed'][:5]
-        ])
-        raise AssertionError(
-            f"Found {len(results['failed'])} elements without accessible names:\n"
-            f"{failed_list}"
-        )
+
+    if results["failed"]:
+        failed_list = "\n".join([f"  - <{el['tag']}> {el['outerHTML'][:60]}..." for el in results["failed"][:5]])
+        raise AssertionError(f"Found {len(results['failed'])} elements without accessible names:\n" f"{failed_list}")
