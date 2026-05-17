@@ -1,20 +1,8 @@
-import pathlib
-import importlib.util
 import pytest
-
-# Ensure demo root is on sys.path so `src` package can be imported when running tests
-ROOT = pathlib.Path(__file__).resolve().parents[2]
-
-# Load the aria_patterns module directly from the src/helpers file so imports
-# work regardless of pytest's import path handling in various environments.
-spec = importlib.util.spec_from_file_location(
-    "aria_patterns", str(ROOT / "src" / "helpers" / "aria_patterns.py")
+from a11ycloud_flow.helpers.aria_patterns import (
+    assert_aria_patterns,
+    check_aria_patterns,
 )
-aria = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(aria)
-
-check_aria_patterns = aria.check_aria_patterns
-assert_aria_patterns = aria.assert_aria_patterns
 
 
 class DummyDriver:

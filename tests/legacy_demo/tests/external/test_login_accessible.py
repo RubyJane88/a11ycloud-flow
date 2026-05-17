@@ -1,5 +1,5 @@
 import pytest
-from pages.login_page import LoginPage
+from legacy_reference.pages.login_page import LoginPage
 
 
 @pytest.mark.accessibility

@@ -1,4 +1,4 @@
-from pages.login_page import LoginPage
+from legacy_reference.pages.login_page import LoginPage
 
 
 def test_login_happy_path(driver, base_url):

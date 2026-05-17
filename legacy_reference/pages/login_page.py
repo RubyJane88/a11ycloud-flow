@@ -3,7 +3,7 @@ from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 from .base_page import BasePage
-from helpers import assert_no_focus_trap
+from a11ycloud_flow.helpers import assert_no_focus_trap
 
 class LoginPage(BasePage):
     # Resilient locator sets to handle live-site changes

@@ -1,11 +1,11 @@
 from selenium.webdriver.remote.webdriver import WebDriver
-from helpers import (
+from a11ycloud_flow.helpers import (
     check_accessible_names,
     assert_color_contrast,
     verify_keyboard_navigation,
     assert_focus_visible,
     check_heading_structure,
-    assert_heading_structure
+    assert_heading_structure,
 )
 
 class BasePage:

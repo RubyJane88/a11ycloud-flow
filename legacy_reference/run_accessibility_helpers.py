@@ -24,44 +24,44 @@ def get_helpers(mode: str = "fast"):
     Fast: small subset for PR/fast feedback.
     Full: all helpers for deep sweep.
     """
-    from src.helpers import (
-        accessible_names,
-        carousel_controls,
-        color_contrast,
-        focus_appearance,
-        focus_manager,
-        form_help_error,
-        heading_structure,
-        keyboard_navigator,
-        reduced_motion,
-        target_size,
-        aria_patterns,
-        state_sensitive_contrast,
+    from a11ycloud_flow.helpers import (
+        assert_all_interactive_elements_named,
+        assert_aria_patterns,
+        assert_carousel_controls,
+        assert_color_contrast,
+        assert_focus_appearance,
+        assert_focus_visible,
+        assert_form_help_error,
+        assert_heading_structure,
+        assert_keyboard_accessible,
+        assert_reduced_motion,
+        assert_state_sensitive_contrast,
+        assert_target_size,
     )
 
     FAST = [
         (
             "Accessible Names",
             "A",
-            accessible_names.assert_all_interactive_elements_named,
+            assert_all_interactive_elements_named,
         ),
-        ("Color Contrast", "AA", color_contrast.assert_color_contrast),
-        ("Keyboard Navigation", "A", keyboard_navigator.assert_keyboard_accessible),
-        ("Focus Management", "A", focus_manager.assert_focus_visible),
+        ("Color Contrast", "AA", assert_color_contrast),
+        ("Keyboard Navigation", "A", assert_keyboard_accessible),
+        ("Focus Management", "A", assert_focus_visible),
     ]
 
     FULL = FAST + [
-        ("Heading Structure", "A", heading_structure.assert_heading_structure),
-        ("Focus Appearance", "AA", focus_appearance.assert_focus_appearance),
-        ("Form Help/Error Association", "A", form_help_error.assert_form_help_error),
-        ("Target Size", "AA", target_size.assert_target_size),
-        ("Carousel Controls", "A", carousel_controls.assert_carousel_controls),
-        ("Reduced Motion", "AAA", reduced_motion.assert_reduced_motion),
-        ("ARIA Patterns", "A", aria_patterns.assert_aria_patterns),
+        ("Heading Structure", "A", assert_heading_structure),
+        ("Focus Appearance", "AA", assert_focus_appearance),
+        ("Form Help/Error Association", "A", assert_form_help_error),
+        ("Target Size", "AA", assert_target_size),
+        ("Carousel Controls", "A", assert_carousel_controls),
+        ("Reduced Motion", "AAA", assert_reduced_motion),
+        ("ARIA Patterns", "A", assert_aria_patterns),
         (
             "State-sensitive Contrast",
             "AA",
-            state_sensitive_contrast.assert_state_sensitive_contrast,
+            assert_state_sensitive_contrast,
         ),
     ]
 

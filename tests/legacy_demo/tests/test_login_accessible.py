@@ -1,6 +1,5 @@
 import pytest
 import os
-import sys
 import time
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
@@ -10,9 +9,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
-# Ensure we can import the helper script from the parent directory
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")))
-from run_accessibility_helpers import get_helpers, run_helpers  # noqa: E402
+from legacy_reference.run_accessibility_helpers import get_helpers, run_helpers
 
 
 @pytest.fixture(scope="function")
